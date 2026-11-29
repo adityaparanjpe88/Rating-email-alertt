@@ -3,6 +3,25 @@
 A weekly email that flags Amazon/Flipkart products whose ratings or bad-review counts moved
 in a way worth looking at — sent every Monday after the week's ratings are scraped.
 
+## 🚩 If you just opened this from GitHub — read this first
+**This repo is a copy, for history and reference.** The email actually goes out from a live
+Airflow/Composer schedule that is set up separately (ask whoever manages BI's Composer/Airflow
+access where that is — not written down anywhere yet, that's a real gap, see
+[docs/06_OPEN_ITEMS.md](docs/06_OPEN_ITEMS.md)).
+
+**To actually work on this, do these in order:**
+1. Find the real working folder — on the BI team's machine, it's `Alerts/` (this project sits
+   inside it at `Alerts/rating_alerts_handover/`, alongside the real `Alerts/Python/` and
+   `Alerts/dag/` that Composer uses).
+2. Open that `Alerts/` folder in Claude Code — it auto-reads `Alerts/CLAUDE.md`, which points
+   straight back into this same `rating_alerts_handover/` folder for everything below.
+3. Make any code change **inside `Alerts/Python/raitng_alerts_email.py`** (the real file) —
+   never inside this `rating_alerts_handover/` folder, which is notes + saved drafts only.
+4. Also push that same change here, to this GitHub repo, so there's a record of it.
+5. Separately — ask how the change gets from that folder into the live Composer schedule.
+   Nobody has written that part down yet; find out and add it to
+   [docs/02_HOW_TO_RUN.md](docs/02_HOW_TO_RUN.md) once you know.
+
 ## Start here
 1. **[HANDOVER.md](HANDOVER.md)** — the whole story: what's live, what was explored, what's open.
 2. **[docs/02_HOW_TO_RUN.md](docs/02_HOW_TO_RUN.md)** — exact commands, including how to run a
