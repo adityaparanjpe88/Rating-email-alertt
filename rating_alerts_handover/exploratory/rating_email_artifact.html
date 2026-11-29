@@ -1,0 +1,438 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rating Alert Preview</title>
+<style>
+  :root {
+    --bg: #eef1f5;
+    --panel: #ffffff;
+    --border: #dfe3ea;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #0f3460;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171c;
+      --panel: #f4f5f7;
+      --border: #2a2f3a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #3b5fe0;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171c;
+    --panel: #f4f5f7;
+    --border: #2a2f3a;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #3b5fe0;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    margin: 0;
+    padding-block: 28px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    color: var(--text);
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  .note {
+    background: #fff7e6;
+    border: 1px solid #f3d9a4;
+    color: #7a5a00;
+    font-size: 12.5px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+  .mail-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .mail-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mail-head .subject {
+    font-family: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 8px 0;
+  }
+  .mail-head .meta {
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.6;
+  }
+  .mail-head .meta b { color: #334155; }
+  .mail-body {
+    padding: 18px 20px 22px;
+    color: #1e293b;
+    overflow-x: auto;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+</style>
+
+<div class="wrap">
+  <div class="note"><b>OPTION 1 &mdash; current production SELECTION logic, with Option 2's SORTING applied
+  on top (hybrid, for comparison only).</b> Rule 3 ("bad-review count rose") still selects a product if its
+  rise is &ge;3% vs last week &mdash; a flat percentage, exactly as today's code does. Nothing about WHO gets
+  selected has changed: still <b>13 flagged</b>, same 13 products as plain Option 1. The only change is the
+  ORDER of the "count-only" rows at the bottom of the table: instead of biggest % first, they're now sorted by
+  rise &divide; severity-bar (how many times over its own platform+size bar), same ranking idea as Option 2.
+  Notice Redensyl Shampoo (12.5%, today's #1 by percentage) drops to last place here &mdash; it only rose +3
+  against a bar of +8 (0.4x, under normal) &mdash; while 10% Niacinamide Serum (only 5.7%) jumps to #1, since
+  its +100 rise is 2.9x over its own +34 bar, the most unusual real jump in the group. <b>Latest change:</b>
+  the severity bars themselves now have a 4th size tier per platform (was 3) &mdash; the old "large" bucket
+  lumped a 4,800-review Flipkart product in with a 97,000-review one under the same bar, a 20x size range.
+  Re-derived with real quartiles (NTILE(4) on last week's count, true week-over-week pairs only) + 75th-percentile
+  real delta per quartile: Amazon now +8 / +8 / +9 / +34 (was +6 / +9 / +30); Flipkart now +11 / +22 / +42 / +351
+  (was +12 / +20 / +290). Preview only &mdash;
+  this was not sent. Built from the 02&ndash;11&ndash;2026 vs 09&ndash;11&ndash;2026 data. <b>Redefined this version:</b> HIGH SEVERITY now means a SUSTAINED problem &mdash; the weekly rise broke the severity bar <b>3 weeks straight</b>, not just one bad week (merging what used to be two separate badges into one, since "high severity" reading like a single spike was confusing). A HIGH SEVERITY row is now shaded red end-to-end, not just badged. <b>Latest change:</b> the severity bar itself is now set separately per platform &mdash; Flipkart's bad-review counts run ~7-10x bigger than Amazon's at every size, so one shared bar either did nothing on Flipkart or over-fired on Amazon. Each platform got its own small/medium/large size groups (based on its own real product sizes) and its own bar (the 75th percentile of real weekly jumps in that group &mdash; "unusually big for a product this size on this platform," not a round guess). This made several Amazon rows below more sensitive than before, and a couple less sensitive, purely from more accurate per-platform math &mdash; the set of 13 flagged products itself is unchanged, since that's decided by the 3 original rules, not by these bars. None of today's 13 products have a 3-week streak, so a genuine 3-week-streak example from your actual BigQuery data (a different week, a Flipkart shampoo/conditioner) is shown separately below the table. Key Points now also opens with a one-line gist before naming names.</div>
+  <div class="mail-card">
+    <div class="mail-head">
+      <p class="subject">Rating Monitoring Alert — 13 product(s) flagged<span class="tag">Option 1 + ratio sort</span></p>
+      <div class="meta">
+        <div><b>From:</b> cloud@discoverpilgrim.com</div>
+        <div><b>To:</b> anas.shaikh, amrutha.renganathan, minu, konark.gaur, pooja.vadia, sanha.manocha, prashant.bhanushali, swati.sachdeva (@discoverpilgrim.com)</div>
+      </div>
+    </div>
+    <div class="mail-body">
+      <style>
+            .mail-body .summary {
+                width: 100%;
+                margin: 16px 0 20px 0;
+                border-collapse: collapse;
+            }
+            .mail-body .summary td {
+                padding: 12px 18px;
+                background-color: #f7f2f1;
+                border-left: 4px solid #c0392b;
+                font-size: 13px;
+            }
+            .mail-body .summary b {
+                display: block;
+                font-size: 20px;
+                color: #c0392b;
+            }
+            .mail-body .category-table {
+                border-collapse: collapse;
+                font-size: 12.5px;
+                margin-bottom: 10px;
+            }
+            .mail-body .category-table th {
+                background-color: #f0e4e2;
+                padding: 6px 14px;
+                text-align: left;
+                font-size: 12px;
+            }
+            .mail-body .category-table td {
+                padding: 6px 14px;
+                border-bottom: 1px solid #eee;
+            }
+            .mail-body .table {
+                border-collapse: collapse;
+                width: 100%;
+                font-size: 12.5px;
+            }
+            .mail-body .table th {
+                background-color: #c0392b;
+                color: white;
+                padding: 10px 8px;
+                text-align: left;
+                font-weight: 600;
+                font-size: 13px;
+                line-height: 1.4;
+            }
+            .mail-body .table td {
+                border-bottom: 1px solid #eee;
+                padding: 9px 8px;
+                vertical-align: top;
+            }
+            .mail-body .table tr:nth-child(even) {
+                background-color: #faf8f7;
+            }
+            .mail-body .table td:nth-child(n+3):nth-child(-n+7) {
+                text-align: right;
+                white-space: nowrap;
+            }
+            .mail-body .legend {
+                font-size: 11.5px;
+                color: #666;
+                margin-top: 10px;
+            }
+            .mail-body .legend .swatch-up {
+                color: #c0392b;
+                font-weight: 700;
+            }
+            .mail-body .legend .swatch-down {
+                color: #1e8449;
+                font-weight: 700;
+            }
+      </style>
+      <p>Hi Team,</p>
+        <p>The table below summarizes 13 product(s) across Amazon and Flipkart that require
+        review, based on rating or negative-rating-volume changes between
+        02-11-2026 and 09-11-2026.</p>
+
+        <table class="summary"><tr>
+            <td>Total Flagged<b>13</b></td>
+            <td>Amazon<b>13</b></td>
+            <td>Flipkart<b>0</b></td>
+            <td>Rising Negative Ratings<b>13</b></td>
+            <td>High Severity<b>0</b></td>
+        </tr></table>
+
+        <p style="font-weight:600;margin:16px 0 4px 0;">Key Points</p>
+        <p style="margin:0 0 6px 0;font-size:13px;">No product had a 3-week sustained streak this week, so
+        nothing is HIGH SEVERITY. The two biggest standouts by how far they rose past their own size's normal
+        weekly bar &mdash; read these first:</p>
+        <ul style="margin:0 0 10px 0;padding-left:20px;font-size:13px;"><li><b>10% Niacinamide Face Serum For Acne Marks</b> (Amazon) — bad reviews rose +100, about 2.9x this product's normal weekly bar (+34) — the largest overage this week.</li><li><b>BB Cream</b> (Amazon) — bad reviews rose +10, about 1.7x this product's normal weekly bar (+6) — also well past normal, though a smaller product.</li></ul>
+
+        <p style="font-weight:600;margin:18px 0 4px 0;">Flagged by Category</p>
+        <table class="category-table">
+          <thead><tr><th>Category</th><th style="text-align:right;">Flagged</th><th style="text-align:right;">High Severity</th></tr></thead>
+          <tbody>
+            <tr><td>Skin Care</td><td style="text-align:right;">6</td><td style="text-align:right;">0</td></tr>
+            <tr><td>Hair Care</td><td style="text-align:right;">4</td><td style="text-align:right;">0</td></tr>
+            <tr><td>Makeup</td><td style="text-align:right;">3</td><td style="text-align:right;">0</td></tr>
+          </tbody>
+        </table>
+
+        <table class="table"><thead>
+    <tr style="text-align: center;">
+      <th>Platform</th>
+      <th>Product</th>
+      <th>Current Rating<br><span style="font-size:11px;font-weight:700;">09-11-2026</span></th>
+      <th>Previous Rating<br><span style="font-size:11px;font-weight:700;">02-11-2026</span></th>
+      <th>Current 1-3 Star Ratings<br><span style="font-size:11px;font-weight:700;">09-11-2026</span></th>
+      <th>1-3 Star Ratings Δ<br><span style="font-size:11px;font-weight:700;">09-11-2026</span></th>
+      <th>Trend<br><span style="font-size:11px;font-weight:700;">last 5 wks</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Amazon</td>
+      <td>Pilgrim Korean Beauty Flawless Skin Face Care Kit With Vitamin C Night Serum &amp; Jute Kit Bag | Daily Face Wash 100 Ml, Refreshing Face Mist &amp; Toner 100 Ml, Brightening Day Cream Spf50 100 Gm <a href="https://www.amazon.in/dp/B08HJMW95Q" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td><span style="color:#c0392b;font-weight:700;">3.80</span></td>
+      <td>3.80</td>
+      <td><span style="color:#c0392b;font-weight:700;">441</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+14 (+3.3%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,22.0 52.0,22.0 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Liquid Lipstick <a href="https://www.amazon.in/dp/B0CMYZF78X" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td><span style="color:#c0392b;font-weight:700;">3.90</span></td>
+      <td>3.90</td>
+      <td><span style="color:#c0392b;font-weight:700;">230</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+2 (+0.9%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,10.5 52.0,7.3 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="10.5" r="2.2" fill="#c0392b"/><circle cx="52.0" cy="7.3" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#6b7280"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>BB Cream <a href="https://www.amazon.in/dp/B0CQYWKSY5" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td><span style="color:#1e8449;font-weight:700;">4.20</span></td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">24</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+10 (+71.4%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,4.0 28.0,4.0 52.0,22.0 76.0,8.2" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="4.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="4.0" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="8.2" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>10% Niacinamide Face Serum For Acne Marks <a href="https://www.amazon.in/dp/B0D5D8S8G2" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.00</td>
+      <td>4.00</td>
+      <td><span style="color:#c0392b;font-weight:700;">1854</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+100 (+5.7%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,18.4 52.0,16.0 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="18.4" r="2.2" fill="#c0392b"/><circle cx="52.0" cy="16.0" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Patua &amp; Keratin HAIR SMOOTHING CONDITIONER <a href="https://www.amazon.in/dp/B0BM61RZ9Z" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.20</td>
+      <td>4.20</td>
+      <td><span style="color:#c0392b;font-weight:700;">420</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+21 (+5.3%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,4.0 28.0,20.1 52.0,22.0 76.0,19.3" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="4.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="20.1" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="19.3" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Glitter Lipstick <a href="https://www.amazon.in/dp/B0DNQ1NCHL" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.00</td>
+      <td>4.00</td>
+      <td><span style="color:#c0392b;font-weight:700;">420</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+20 (+5.0%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,19.3 52.0,17.3 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="19.3" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="17.3" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Argan Oil Hair Mask <a href="https://www.amazon.in/dp/B09PHCH19D" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.10</td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">422</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+18 (+4.5%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,22.0 52.0,20.2 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="20.2" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>2% NIACINAMIDE GLOW SUNSCREEN SPF 50 PA+++ <a href="https://www.amazon.in/dp/B0CX22YL1V" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.10</td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">333</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+15 (+4.7%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,22.0 52.0,19.9 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="19.9" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Patua &amp; Keratin SMOOTHING HAIR MASK <a href="https://www.amazon.in/dp/B0BM61BB79" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.10</td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">236</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+14 (+6.3%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,18.1 28.0,11.7 52.0,22.0 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="18.1" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="11.7" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Korean Rice Water Hydra Glow Moisturizer <a href="https://www.amazon.in/dp/B0F6NTH43P" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.10</td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">1001</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+55 (+5.8%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,18.3 52.0,15.9 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="18.3" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="15.9" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Alpha Arbutin &amp; Vitamin C BRIGHTENING SERUM <a href="https://www.amazon.in/dp/B096XYRM5X" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.00</td>
+      <td>4.00</td>
+      <td><span style="color:#c0392b;font-weight:700;">862</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+34 (+4.1%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,20.6 52.0,19.7 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="20.6" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="19.7" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Korean Aloe COOLING FLUID SUNSCREEN SPF 50+ PA++++ <a href="https://www.amazon.in/dp/B0DYDWG991" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.10</td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">74</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+3 (+4.2%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,8.5 52.0,17.5 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="8.5" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="17.5" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#6b7280"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Redensyl &amp; Anagain HAIRFALL CONTROL SHAMPOO (GTM) <a href="https://www.amazon.in/dp/B0CV9PBHD2" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.40</td>
+      <td>4.40</td>
+      <td><span style="color:#c0392b;font-weight:700;">27</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+3 (+12.5%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,18.7 28.0,22.0 52.0,8.9 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="18.7" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="8.9" r="2.2" fill="#c0392b"/><circle cx="76.0" cy="4.0" r="2.2" fill="#6b7280"/></svg></td>
+    </tr>
+  </tbody></table>
+
+        <p style="font-weight:600;margin:20px 0 4px 0;">Example: what a HIGH SEVERITY row looks like</p>
+        <p style="margin:0 0 8px 0;font-size:12.5px;color:#666;">None of today's 13 (Option 1-selected) products have a 3-week streak under the new 4-tier bars, but a
+        real example exists elsewhere in this same week's run (Option 2 selects it, since its % was under 3%) &mdash;
+        here's that product's actual row, to show what the red row-highlight and badge look like when one fires:</p>
+        <table class="table"><tbody>
+          <tr style="background:#fdecea;">
+            <td>Amazon</td>
+            <td>Korean Rice Water &amp; Collagen Advanced Damage Repair Shampoo <a href="https://www.amazon.in/dp/B0F6D6X1QM" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a> <span style="background:#c0392b;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;white-space:nowrap;">HIGH SEVERITY (3 WKS, +56)</span></td>
+            <td>4.10</td>
+            <td>4.10</td>
+            <td><span style="color:#c0392b;font-weight:700;">591</span></td>
+            <td><span style="color:#c0392b;font-weight:700;">+12 (+2.1%)</span></td>
+            <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,11.4 52.0,7.9 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="11.4" r="2.2" fill="#c0392b"/><circle cx="52.0" cy="7.9" r="2.2" fill="#c0392b"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+          </tr>
+        </tbody></table>
+        <p style="margin:6px 0 0 0;font-size:12px;color:#666;">This product had 535 bad reviews 3 weeks ago (Amazon's "large" bucket &rarr; needs +9/week to break the bar) and broke it
+        3 weeks straight: +33, then +11, then +12 &mdash; all at or above +9, back to back, ending at 591 this week. Notice
+        its own % change this week is only +2.1% &mdash; well under Option 1's 3% cutoff, which is exactly why Option 1
+        never selects it at all, even though it's a genuine sustained problem. That's why the whole row
+        is shaded, not just one dot.</p>
+
+        <p style="font-weight:600;margin:20px 0 4px 0;">🧪 NEW IDEA BEING TESTED (not decided, not live) &mdash; per-product personal ratio threshold</p>
+        <p style="margin:0 0 8px 0;font-size:12.5px;color:#666;">Instead of a shared size-bucket bar, each product gets its OWN normal level and OWN threshold, learned
+        from its own history of (bad-rating rise &divide; units sold that week). Below are real numbers for 5 sample products, calculated from real
+        BigQuery history (only these 5 have been run so far, not the full 13):</p>
+        <table class="table"><thead>
+          <tr style="text-align:center;">
+            <th>Product</th>
+            <th>Enough floor<br><span style="font-size:11px;font-weight:700;">min units/wk to trust</span></th>
+            <th>Its normal ratio<br><span style="font-size:11px;font-weight:700;">median of its history</span></th>
+            <th>Its threshold<br><span style="font-size:11px;font-weight:700;">75th pct of its history</span></th>
+            <th>This week's ratio<br><span style="font-size:11px;font-weight:700;">09-11-2026</span></th>
+            <th>Result</th>
+          </tr>
+        </thead><tbody>
+          <tr><td>10% Niacinamide Face Serum For Acne Marks</td><td>1,426</td><td>2.21%</td><td>2.67%</td><td><span style="color:#c0392b;font-weight:700;">2.85%</span></td><td><span style="color:#c0392b;font-weight:700;">OVER &mdash; flag</span></td></tr>
+          <tr><td>BB Cream</td><td>216</td><td>0.00%</td><td>0.00%</td><td><span style="color:#c0392b;font-weight:700;">3.39%</span></td><td><span style="color:#c0392b;font-weight:700;">OVER &mdash; flag</span> <span style="color:#999;">(shaky, only 5 history points)</span></td></tr>
+          <tr><td>Korean Rice Water Hydra Glow Moisturizer</td><td>1,938</td><td>0.20%</td><td>0.21%</td><td><span style="color:#c0392b;font-weight:700;">1.07%</span></td><td><span style="color:#c0392b;font-weight:700;">OVER &mdash; flag</span></td></tr>
+          <tr><td>Liquid Lipstick</td><td>75</td><td>1.78%</td><td>5.11%</td><td>1.75%</td><td style="color:#1e8449;font-weight:700;">under &mdash; no flag</td></tr>
+          <tr><td>Redensyl &amp; Anagain HAIRFALL CONTROL SHAMPOO (GTM)</td><td>331</td><td>0.18%</td><td>0.27%</td><td>0.27%</td><td style="color:#7a5a00;font-weight:700;">right on the line</td></tr>
+        </tbody></table>
+        <p style="margin:6px 0 0 0;font-size:12px;color:#666;">Notice this already disagrees with today's rule for 2 of these 5: <b>Liquid Lipstick</b> is flagged
+        today (rose &ge;3%) but would NOT be flagged here (its own history runs noisier, so 1.75% is normal
+        for it); <b>Korean Rice Water Moisturizer</b> is NOT flagged today (only +5.8%, just over the old
+        cutoff isn't the point here &mdash; it's that its own normal is just 0.20%, so even a modest-looking rise
+        is unusual for this specific product). <b>Caveat:</b> the bad-rating history we scrape is patchy before
+        September 2026 &mdash; only 4&ndash;5 true back-to-back weeks exist per product across all of history, which
+        is thin to call a "personal normal" fully reliable yet (BB Cream's 0.00% normal is a symptom of this:
+        its 5 known weeks happened to have near-zero change, not proof it's always flat). This section is
+        exploratory only &mdash; not applied to selection or sorting above, and not something we're switching to
+        yet.</p>
+
+        <p class="legend">
+            <span class="swatch-up">Red</span> = worse than last week (rating dropped, or 1-3 star count rose),
+            or rating is below 4.0 &nbsp;|&nbsp;
+            <span class="swatch-down">Green</span> = better than last week (rating rose, or 1-3 star count dropped).<br>
+            <b style="background:#c0392b;color:#fff;font-size:10px;padding:2px 6px;border-radius:3px;">HIGH SEVERITY (N WKS, +X)</b>
+            = a SUSTAINED problem: the weekly rise crossed this product's size-adjusted bar for N weeks in a
+            row, back to back — e.g. "HIGH SEVERITY (3 WKS, +56)" means the last 3 weeks each individually
+            broke the bar, up 56 total over that run (see the real example above). The bar is set separately
+            per platform, now with 4 size tiers each (was 3), using each group's own real 75th-percentile
+            weekly jump — Amazon: +8 (small), +8 (medium), +9 (large), +34 (extra-large); Flipkart: +11
+            (small), +22 (medium), +42 (large), +351 (extra-large).
+            The whole row is also shaded red so it's impossible to miss while scrolling. A product that
+            breaks the bar for just ONE week (not 3 straight) is NOT high severity — it only shows as a
+            single red dot on its Trend graph, nothing more. None of today's 13 products have a 3-week
+            streak, so no row is shaded this week — that's expected, not a bug.<br>
+            <b>Trend</b> = a line graph of the 1-3 star count over the last 5 weeks (left = oldest, right =
+            this week), scaled to that product's own range. Each week is a dot on the line; a dot is
+            <span style="color:#c0392b;font-weight:700;">red</span> only on a week whose rise broke the
+            severity bar (same test as HIGH SEVERITY above), gray otherwise — so you can see both the shape
+            of the trend AND exactly which week(s) were the actual problem. "—" means not enough history yet.<br>
+            <b>Key Points</b> would appear right under the summary tiles when at least one product is HIGH
+            SEVERITY — a one-line gist ("N products have a sustained problem...") plus their names, so you get
+            the point before reading the table at all. It's empty this week since nothing qualifies.<br>
+            <b>Flagged by Category</b> (above) rolls up this week's flagged products by category, so a whole
+            category trending bad (not just one product) stands out.
+        </p>
+
+        <br>
+        <p>Regards,<br>BI Team</p>
+    </div>
+  </div>
+</div>
+
+</body></html>

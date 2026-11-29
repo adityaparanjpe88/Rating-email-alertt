@@ -1,0 +1,211 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Per-Product Ratio Threshold</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* layout: single scrolling column — intro, method steps, one wide comparison table, caveats */
+  :root {
+    --bg: #f3f1ec;
+    --panel: #ffffff;
+    --border: #e1ddd3;
+    --text: #272420;
+    --muted: #716b60;
+    --accent: #9a3324;
+    --good: #2f6b4f;
+    --warn: #a5750f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a1816;
+      --panel: #232019;
+      --border: #38332b;
+      --text: #ece7de;
+      --muted: #a39a8c;
+      --accent: #e0836d;
+      --good: #6fcf9e;
+      --warn: #e0b35c;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1a1816;
+    --panel: #232019;
+    --border: #38332b;
+    --text: #ece7de;
+    --muted: #a39a8c;
+    --accent: #e0836d;
+    --good: #6fcf9e;
+    --warn: #e0b35c;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    padding-block: 32px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 700;
+    margin: 0 0 6px 0;
+    text-wrap: balance;
+  }
+  .subhead { color: var(--muted); font-size: 14.5px; margin: 0 0 22px 0; max-width: 65ch; }
+  .banner {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+  .banner b { color: var(--accent); }
+  section { margin-bottom: 30px; }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 14px 0;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .step {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    min-width: 0;
+  }
+  .step .n {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: .04em;
+    margin-bottom: 6px;
+  }
+  .step p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text); }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 760px; }
+  thead th {
+    background: var(--accent);
+    color: #fff;
+    text-align: left;
+    padding: 11px 12px;
+    font-weight: 600;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  thead th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+    vertical-align: middle;
+  }
+  tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--panel) 92%, var(--border)); }
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .pill.flag { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+  .pill.ok { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+  .pill.edge { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+  .caveat-list { display: flex; flex-direction: column; gap: 10px; }
+  .caveat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .caveat b { color: var(--text); }
+  footer { font-size: 12px; color: var(--muted); margin-top: 10px; }
+</style>
+
+<div class="wrap">
+  <h1>Per-Product Ratio Threshold</h1>
+  <p class="subhead">An exploratory alternative to the flat 3% selection rule — each product gets its own normal level, learned from its own sales and rating history, instead of one shared cutoff for every product.</p>
+
+  <div class="banner">
+    <b>Status: exploratory only.</b> Not wired into the live email. Numbers below are real, pulled from BigQuery, but the underlying history is thin (4–5 usable weeks per product) and the threshold calculation currently has a known leakage issue — see Caveats. Built from the 02–11–2026 vs 09–11–2026 run; Pilgrim Kit excluded (no clean standalone sales figure — its sales are shared with other combos).
+  </div>
+
+  <section>
+    <h2>How it's calculated</h2>
+    <div class="steps">
+      <div class="step"><div class="n">STEP 1</div><p>Pull each product's own history: bad-rating count per week, and units sold per week.</p></div>
+      <div class="step"><div class="n">STEP 2</div><p>Keep only true week-to-week pairs — exactly 7 days apart. A 5-week gap between snapshots gets thrown out, not compared.</p></div>
+      <div class="step"><div class="n">STEP 3</div><p>For each valid pair: ratio = (bad-rating rise) ÷ (units sold that week).</p></div>
+      <div class="step"><div class="n">STEP 4</div><p>"Enough" floor = 50% of that product's own median weekly sales. Weeks below it are dropped — too little data to trust.</p></div>
+      <div class="step"><div class="n">STEP 5</div><p>From the remaining ratios: "normal" = median, "threshold" = 75th percentile (busiest 1-in-4 week).</p></div>
+      <div class="step"><div class="n">STEP 6</div><p>This week's ratio vs. its own threshold → over it means flag.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Result vs. today's flat 3% rule — all 12 testable products</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th class="num">Its threshold</th>
+            <th class="num">This week's ratio</th>
+            <th>Today's rule</th>
+            <th>New rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>10% Niacinamide Face Serum For Acne Marks</td><td class="num">2.67%</td><td class="num">2.85%</td><td><span class="pill flag">flagged</span></td><td><span class="pill flag">flagged</span></td></tr>
+          <tr><td>BB Cream</td><td class="num">0.00%</td><td class="num">3.39%</td><td><span class="pill flag">flagged</span></td><td><span class="pill flag">flagged</span></td></tr>
+          <tr><td>Patua &amp; Keratin HAIR SMOOTHING CONDITIONER</td><td class="num">0.00%</td><td class="num">0.10%</td><td><span class="pill flag">flagged</span></td><td><span class="pill flag">flagged</span></td></tr>
+          <tr><td>2% NIACINAMIDE GLOW SUNSCREEN SPF 50 PA+++</td><td class="num">0.07%</td><td class="num">0.97%</td><td><span class="pill flag">flagged</span></td><td><span class="pill flag">flagged</span></td></tr>
+          <tr><td>Patua &amp; Keratin SMOOTHING HAIR MASK</td><td class="num">0.11%</td><td class="num">0.26%</td><td><span class="pill flag">flagged</span></td><td><span class="pill flag">flagged</span></td></tr>
+          <tr><td>Korean Rice Water Hydra Glow Moisturizer</td><td class="num">0.21%</td><td class="num">1.07%</td><td><span class="pill flag">flagged</span></td><td><span class="pill flag">flagged</span></td></tr>
+          <tr><td>Redensyl &amp; Anagain HAIRFALL CONTROL SHAMPOO (GTM)</td><td class="num">0.27%</td><td class="num">0.27%</td><td><span class="pill flag">flagged</span></td><td><span class="pill edge">right on the line</span></td></tr>
+          <tr><td>Liquid Lipstick</td><td class="num">5.11%</td><td class="num">1.75%</td><td><span class="pill flag">flagged</span></td><td><span class="pill ok">not flagged</span></td></tr>
+          <tr><td>Glitter Lipstick</td><td class="num">0.24%</td><td class="num">0.24%</td><td><span class="pill flag">flagged</span></td><td><span class="pill ok">not flagged</span></td></tr>
+          <tr><td>Argan Oil Hair Mask</td><td class="num">1.33%</td><td class="num">1.33%</td><td><span class="pill flag">flagged</span></td><td><span class="pill ok">not flagged</span></td></tr>
+          <tr><td>Alpha Arbutin &amp; Vitamin C BRIGHTENING SERUM</td><td class="num">0.81%</td><td class="num">0.81%</td><td><span class="pill flag">flagged</span></td><td><span class="pill ok">not flagged</span></td></tr>
+          <tr><td>Korean Aloe COOLING FLUID SUNSCREEN SPF 50+ PA++++</td><td class="num">0.15%</td><td class="num">0.15%</td><td><span class="pill flag">flagged</span></td><td><span class="pill ok">not flagged</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>What this changes</h2>
+    <div class="caveat-list">
+      <div class="caveat">Today's rule flags all 13 (every product that rose ≥3%). Under this logic, only <b>6 of the 12 testable products</b> stay flagged — about half the list would shrink, because a rise that crosses a flat 3% cutoff isn't always unusual for that specific product's own sales volume and history.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Caveats — why this isn't ready to replace the live rule yet</h2>
+    <div class="caveat-list">
+      <div class="caveat"><b>Leakage:</b> this week's own ratio is one of only 4–5 points used to calculate its own threshold — like judging whether today is unusually hot using today's temperature as part of what "normal" means. The threshold should be built only from weeks before the one being judged.</div>
+      <div class="caveat"><b>Thin history:</b> the bad-rating scraper ran irregularly before August 2026, with gaps of weeks to months. Across each product's entire history, only 4–5 true back-to-back weeks survive the 7-day-gap filter — too few to call a personal baseline fully reliable.</div>
+      <div class="caveat"><b>Pilgrim Kit excluded:</b> its sales get recorded under shared component SKUs (Day Cream, Toner, Face Wash) that are also sold standalone and in other combos, so there's no clean "this kit only" sales number to divide by.</div>
+    </div>
+  </section>
+
+  <footer>Built from real BigQuery history (Rating_Monitoring_Staging + Tertiary_Master_Sales_Component_day_level_projection, bridged via Master_SKU_mapping). Preview only — not sent, not live.</footer>
+</div>

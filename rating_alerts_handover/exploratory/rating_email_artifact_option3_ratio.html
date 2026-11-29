@@ -1,0 +1,156 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rating Alert Preview — Option 3</title>
+<style>
+  :root {
+    --bg: #eef1f5;
+    --panel: #ffffff;
+    --border: #dfe3ea;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #0f3460;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171c; --panel: #f4f5f7; --border: #2a2f3a; --text: #1e293b; --muted: #64748b; --accent: #3b5fe0;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171c; --panel: #f4f5f7; --border: #2a2f3a; --text: #1e293b; --muted: #64748b; --accent: #3b5fe0;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    margin: 0;
+    padding-block: 28px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    color: var(--text);
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  .note {
+    background: #fff7e6; border: 1px solid #f3d9a4; color: #7a5a00;
+    font-size: 12.5px; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px;
+  }
+  .mail-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .mail-head { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+  .mail-head .subject { font-family: 'Space Grotesk', 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0; }
+  .mail-head .meta { font-size: 12.5px; color: #64748b; line-height: 1.6; }
+  .mail-head .meta b { color: #334155; }
+  .mail-body { padding: 18px 20px 22px; color: #1e293b; overflow-x: auto; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+    background: var(--accent); color: #fff; padding: 3px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle;
+  }
+</style>
+
+<div class="wrap">
+  <div class="note"><b>OPTION 3 (NEW) &mdash; exploratory per-product personal ratio threshold.</b> Instead of a flat 3% rule
+  or shared size-buckets, each product's own history of (bad-rating rise &divide; units sold that week) sets its personal
+  "normal" and "threshold" &mdash; both selection (who's flagged) and sort order below are driven entirely by this.
+  Not live, not sent &mdash; preview only. Pilgrim Kit is excluded (its sales are shared with other combos, no
+  clean standalone number). <b>Caveat:</b> the threshold for a few products (BB Cream, Patua Conditioner) is
+  built from a thin, near-zero history, so any rise at all trips them &mdash; treat those two as low-confidence
+  until more weeks of history build up. Built from the 02&ndash;11&ndash;2026 vs 09&ndash;11&ndash;2026 data.</div>
+
+  <div class="mail-card">
+    <div class="mail-head">
+      <p class="subject">Rating Monitoring Alert — 6 product(s) flagged<span class="tag">Option 3 — per-product ratio</span></p>
+      <div class="meta">
+        <div><b>From:</b> cloud@discoverpilgrim.com</div>
+        <div><b>To:</b> anas.shaikh, amrutha.renganathan, minu, konark.gaur, pooja.vadia, sanha.manocha, prashant.bhanushali, swati.sachdeva (@discoverpilgrim.com)</div>
+      </div>
+    </div>
+    <div class="mail-body">
+      <style>
+            .mail-body .summary { width: 100%; margin: 16px 0 20px 0; border-collapse: collapse; }
+            .mail-body .summary td { padding: 12px 18px; background-color: #f7f2f1; border-left: 4px solid #c0392b; font-size: 13px; }
+            .mail-body .summary b { display: block; font-size: 20px; color: #c0392b; }
+            .mail-body .table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+            .mail-body .table th { background-color: #c0392b; color: white; padding: 10px 8px; text-align: left; font-weight: 600; font-size: 13px; line-height: 1.4; }
+            .mail-body .table td { border-bottom: 1px solid #eee; padding: 9px 8px; vertical-align: top; }
+            .mail-body .table tr:nth-child(even) { background-color: #faf8f7; }
+            .mail-body .table td:nth-child(n+3):nth-child(-n+4) { text-align: right; white-space: nowrap; }
+      </style>
+      <p>Hi Team,</p>
+        <p>The table below summarizes 6 product(s) on Amazon whose bad-rating rise this week is unusual
+        <b>for that specific product</b>, based on each product's own sales-adjusted history between
+        02-11-2026 and 09-11-2026 — not a shared flat percentage.</p>
+
+        <table class="summary"><tr>
+            <td>Total Flagged<b>6</b></td>
+            <td>Amazon<b>6</b></td>
+            <td>Flipkart<b>0</b></td>
+            <td>Low-Confidence<b>2</b></td>
+            <td>Watchlist (borderline)<b>1</b></td>
+        </tr></table>
+
+        <p style="font-weight:600;margin:16px 0 4px 0;">Key Points</p>
+        <ul style="margin:0 0 10px 0;padding-left:20px;font-size:13px;">
+          <li><b>2% Niacinamide Glow Sunscreen</b> — this week's ratio is ~14x its own normal threshold, the largest relative jump this week.</li>
+          <li><b>BB Cream</b> and <b>Patua &amp; Keratin HAIR SMOOTHING CONDITIONER</b> have almost no historical rise at all (their own normal sits near 0%), so this week's small move already breaks their bar — flagged, but on thin history, so treat as low-confidence for now.</li>
+        </ul>
+
+        <table class="table"><thead>
+    <tr style="text-align: center;">
+      <th>Platform</th>
+      <th>Product</th>
+      <th>This week's ratio<br><span style="font-size:11px;font-weight:700;">09-11-2026</span></th>
+      <th>Its own threshold</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Amazon</td>
+      <td>2% NIACINAMIDE GLOW SUNSCREEN SPF 50 PA+++ <a href="https://www.amazon.in/dp/B0CX22YL1V" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td><span style="color:#c0392b;font-weight:700;">0.97%</span></td>
+      <td>0.07%</td>
+      <td>Largest relative overage this week</td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Korean Rice Water Hydra Glow Moisturizer <a href="https://www.amazon.in/dp/B0F6NTH43P" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td><span style="color:#c0392b;font-weight:700;">1.07%</span></td>
+      <td>0.21%</td>
+      <td>Not flagged by today's rule (only +5.8%) — flagged here instead</td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Patua &amp; Keratin SMOOTHING HAIR MASK <a href="https://www.amazon.in/dp/B0BM61BB79" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td><span style="color:#c0392b;font-weight:700;">0.26%</span></td>
+      <td>0.11%</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>10% Niacinamide Face Serum For Acne Marks <a href="https://www.amazon.in/dp/B0D5D8S8G2" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td><span style="color:#c0392b;font-weight:700;">2.85%</span></td>
+      <td>2.67%</td>
+      <td>Also flagged by today's rule</td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Patua &amp; Keratin HAIR SMOOTHING CONDITIONER <a href="https://www.amazon.in/dp/B0BM61RZ9Z" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td><span style="color:#c0392b;font-weight:700;">0.10%</span></td>
+      <td>0.00%</td>
+      <td>Low confidence — near-zero historical threshold</td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>BB Cream <a href="https://www.amazon.in/dp/B0CQYWKSY5" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td><span style="color:#c0392b;font-weight:700;">3.39%</span></td>
+      <td>0.00%</td>
+      <td>Low confidence — near-zero historical threshold</td>
+    </tr>
+  </tbody></table>
+
+        <br>
+        <p>Regards,<br>BI Team</p>
+    </div>
+  </div>
+</div>
+
+</body></html>

@@ -1,0 +1,460 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rating Alert Preview — Option 2</title>
+<style>
+  :root {
+    --bg: #eef1f5;
+    --panel: #ffffff;
+    --border: #dfe3ea;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #0f3460;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171c;
+      --panel: #f4f5f7;
+      --border: #2a2f3a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #3b5fe0;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171c;
+    --panel: #f4f5f7;
+    --border: #2a2f3a;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #3b5fe0;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    margin: 0;
+    padding-block: 28px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    color: var(--text);
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  .note {
+    background: #eaf3ff;
+    border: 1px solid #a9cdf3;
+    color: #0f3460;
+    font-size: 12.5px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+  .mail-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .mail-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mail-head .subject {
+    font-family: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 8px 0;
+  }
+  .mail-head .meta {
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.6;
+  }
+  .mail-head .meta b { color: #334155; }
+  .mail-body {
+    padding: 18px 20px 22px;
+    color: #1e293b;
+    overflow-x: auto;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+</style>
+
+<div class="wrap">
+  <div class="note"><b>OPTION 2 — bucket-based selection, now with a 4th size tier per platform.</b> Same data,
+  same week (02&ndash;11&ndash;2026 vs 09&ndash;11&ndash;2026). Rule 3 ("bad-review count rose") selects a
+  product only if its real weekly rise crosses <b>its own platform+size severity bar</b> &mdash; the same bar
+  that decides the red dot / HIGH SEVERITY badge &mdash; sorted by <b>how many times over its own bar</b> the
+  rise is. <b>Latest change:</b> the old "large" bucket lumped a 4,800-review Flipkart product in with a
+  97,000-review one under the same bar, a 20x size range. Re-derived with real quartiles (NTILE(4), true
+  week-over-week pairs only) + 75th-percentile real delta per quartile: Amazon now <b>+8 / +8 / +9 / +34</b>
+  (small/medium/large/extra-large, was +6/+9/+30); Flipkart now <b>+11 / +22 / +42 / +351</b> (was
+  +12/+20/+290). Net effect: <b>22 flagged</b> (was 23 with 3 buckets, 13 with Option 1) &mdash; the extra-large
+  Flipkart bar jumping from +290 to +351 is the main reason the count ticked down by one.</div>
+  <div class="mail-card">
+    <div class="mail-head">
+      <p class="subject">Rating Monitoring Alert — 22 product(s) flagged<span class="tag">Option 2</span></p>
+      <div class="meta">
+        <div><b>From:</b> cloud@discoverpilgrim.com</div>
+        <div><b>To:</b> anas.shaikh, amrutha.renganathan, minu, konark.gaur, pooja.vadia, sanha.manocha, prashant.bhanushali, swati.sachdeva (@discoverpilgrim.com)</div>
+      </div>
+    </div>
+    <div class="mail-body">
+      <style>
+            .mail-body .summary {
+                width: 100%;
+                margin: 16px 0 20px 0;
+                border-collapse: collapse;
+            }
+            .mail-body .summary td {
+                padding: 12px 18px;
+                background-color: #f7f2f1;
+                border-left: 4px solid #c0392b;
+                font-size: 13px;
+            }
+            .mail-body .summary b {
+                display: block;
+                font-size: 20px;
+                color: #c0392b;
+            }
+            .mail-body .category-table {
+                border-collapse: collapse;
+                font-size: 12.5px;
+                margin-bottom: 10px;
+            }
+            .mail-body .category-table th {
+                background-color: #f0e4e2;
+                padding: 6px 14px;
+                text-align: left;
+                font-size: 12px;
+            }
+            .mail-body .category-table td {
+                padding: 6px 14px;
+                border-bottom: 1px solid #eee;
+            }
+            .mail-body .table {
+                border-collapse: collapse;
+                width: 100%;
+                font-size: 12.5px;
+            }
+            .mail-body .table th {
+                background-color: #c0392b;
+                color: white;
+                padding: 10px 8px;
+                text-align: left;
+                font-weight: 600;
+                font-size: 13px;
+                line-height: 1.4;
+            }
+            .mail-body .table td {
+                border-bottom: 1px solid #eee;
+                padding: 9px 8px;
+                vertical-align: top;
+            }
+            .mail-body .table tr:nth-child(even) {
+                background-color: #faf8f7;
+            }
+            .mail-body .table td:nth-child(n+3):nth-child(-n+7) {
+                text-align: right;
+                white-space: nowrap;
+            }
+            .mail-body .legend {
+                font-size: 11.5px;
+                color: #666;
+                margin-top: 10px;
+            }
+            .mail-body .legend .swatch-up {
+                color: #c0392b;
+                font-weight: 700;
+            }
+            .mail-body .legend .swatch-down {
+                color: #1e8449;
+                font-weight: 700;
+            }
+      </style>
+      <p>Hi Team,</p>
+        <p>The table below summarizes 22 product(s) across Amazon and Flipkart that require
+        review, based on rating changes or a negative-rating rise beyond what's normal for that product's size,
+        between 02-11-2026 and 09-11-2026.</p>
+
+        <table class="summary"><tr>
+            <td>Total Flagged<b>22</b></td>
+            <td>Amazon<b>14</b></td>
+            <td>Flipkart<b>8</b></td>
+            <td>Rising Negative Ratings<b>22</b></td>
+            <td>High Severity<b>2</b></td>
+        </tr></table>
+
+        <p style="font-weight:600;margin:16px 0 4px 0;">Key Points</p>
+        <p style="margin:0 0 6px 0;font-size:13px;">2 product(s) have a SUSTAINED problem &mdash;
+        bad reviews breaking the severity bar for 3+ weeks straight (not just one bad
+        week). Read these first:</p>
+        <ul style="margin:0 0 10px 0;padding-left:20px;font-size:13px;"><li><b>Bullet Lipstick</b> (Flipkart) — bad reviews broke the severity bar 3 weeks straight, up +93 total over that run.</li><li><b>Korean Rice Water &amp; Collagen Advanced Damage Repair Shampoo</b> (Amazon) — bad reviews broke the severity bar 3 weeks straight, up +56 total over that run.</li></ul>
+
+        <p style="font-weight:600;margin:18px 0 4px 0;">Flagged by Category</p>
+        <table class="category-table">
+          <thead><tr><th>Category</th><th style="text-align:right;">Flagged</th><th style="text-align:right;">High Severity</th></tr></thead>
+          <tbody>
+            <tr><td>Hair Care</td><td style="text-align:right;">9</td><td style="text-align:right;">1</td></tr>
+            <tr><td>Skin Care</td><td style="text-align:right;">9</td><td style="text-align:right;">0</td></tr>
+            <tr><td>Makeup</td><td style="text-align:right;">4</td><td style="text-align:right;">1</td></tr>
+          </tbody>
+        </table>
+
+        <table class="table">
+  <thead>
+    <tr style="text-align: center;">
+      <th>Platform</th>
+      <th>Product</th>
+      <th>Current Rating<br><span style="font-size:11px;font-weight:700;">09-11-2026</span></th>
+      <th>Previous Rating<br><span style="font-size:11px;font-weight:700;">02-11-2026</span></th>
+      <th>Current 1-3 Star Ratings<br><span style="font-size:11px;font-weight:700;">09-11-2026</span></th>
+      <th>1-3 Star Ratings Δ<br><span style="font-size:11px;font-weight:700;">09-11-2026</span></th>
+      <th>Trend<br><span style='font-size:11px;font-weight:700;'>last 5 wks</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Amazon</td>
+      <td>Pilgrim Korean Beauty Flawless Skin Face Care Kit With Vitamin C Night Serum &amp; Jute Kit Bag | Daily Face Wash 100 Ml, Refreshing Face Mist &amp; Toner 100 Ml, Brightening Day Cream Spf50 100 Gm <a href="https://www.amazon.in/dp/B08HJMW95Q" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td><span style="color:#c0392b;font-weight:700;">3.80</span></td>
+      <td>3.80</td>
+      <td><span style="color:#c0392b;font-weight:700;">441</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+14 (+3.3%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,22.0 52.0,22.0 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Liquid Lipstick <a href="https://www.amazon.in/dp/B0CMYZF78X" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td><span style="color:#c0392b;font-weight:700;">3.90</span></td>
+      <td>3.90</td>
+      <td><span style="color:#c0392b;font-weight:700;">230</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+2 (+0.9%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,10.5 52.0,7.3 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="10.5" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="7.3" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#6b7280"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Australian Tea Tree&nbsp;&nbsp;Non-Drying Anti-Dandruff Shampoo <a href="https://www.amazon.in/dp/B0D6G1JFZ2" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td><span style="color:#c0392b;font-weight:700;">4.00</span></td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">2952</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+34 (+1.2%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,15.7 52.0,9.9 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="15.7" r="2.2" fill="#c0392b"/><circle cx="52.0" cy="9.9" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>BB Cream <a href="https://www.amazon.in/dp/B0CQYWKSY5" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td><span style="color:#1e8449;font-weight:700;">4.20</span></td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">24</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+10 (+71.4%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,4.0 28.0,4.0 52.0,22.0 76.0,8.2" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="4.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="4.0" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="8.2" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>10% Niacinamide Face Serum For Acne Marks <a href="https://www.amazon.in/dp/B0D5D8S8G2" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.00</td>
+      <td>4.00</td>
+      <td><span style="color:#c0392b;font-weight:700;">1854</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+100 (+5.7%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,18.4 52.0,16.0 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="18.4" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="16.0" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr style="background:#fdecea;">
+      <td>Flipkart</td>
+      <td>Bullet Lipstick <a href="https://www.flipkart.com/abc/product-reviews/itmcf?pid=LSKH3U99RPFCFZUR" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a> <span style="background:#c0392b;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;white-space:nowrap;">HIGH SEVERITY (3 WKS, +93)</span></td>
+      <td>4.20</td>
+      <td>4.20</td>
+      <td><span style="color:#c0392b;font-weight:700;">1718</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+31 (+1.8%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,19.9 52.0,10.0 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="19.9" r="2.2" fill="#c0392b"/><circle cx="52.0" cy="10.0" r="2.2" fill="#c0392b"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Patua &amp; Keratin HAIR SMOOTHING CONDITIONER <a href="https://www.amazon.in/dp/B0BM61RZ9Z" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.20</td>
+      <td>4.20</td>
+      <td><span style="color:#c0392b;font-weight:700;">420</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+21 (+5.3%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,4.0 28.0,20.1 52.0,22.0 76.0,19.3" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="4.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="20.1" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="19.3" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Glitter Lipstick <a href="https://www.amazon.in/dp/B0DNQ1NCHL" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.00</td>
+      <td>4.00</td>
+      <td><span style="color:#c0392b;font-weight:700;">420</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+20 (+5.0%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,19.3 52.0,17.3 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="19.3" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="17.3" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Argan Oil Hair Mask <a href="https://www.amazon.in/dp/B09PHCH19D" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.10</td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">422</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+18 (+4.5%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,22.0 52.0,20.2 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="20.2" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>10% Vitamin C Face Serum For Daily Brightness <a href="https://www.amazon.in/dp/B0D5DBMKMC" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.00</td>
+      <td>4.00</td>
+      <td><span style="color:#c0392b;font-weight:700;">5326</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+64 (+1.2%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,16.1 28.0,4.0 52.0,22.0 76.0,12.6" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="16.1" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="4.0" r="2.2" fill="#c0392b"/><circle cx="52.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="12.6" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>2% NIACINAMIDE GLOW SUNSCREEN SPF 50 PA+++ <a href="https://www.amazon.in/dp/B0CX22YL1V" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.10</td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">333</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+15 (+4.7%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,22.0 52.0,19.9 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="19.9" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Patua &amp; Keratin SMOOTHING HAIR MASK <a href="https://www.amazon.in/dp/B0BM61BB79" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.10</td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">236</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+14 (+6.3%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,18.1 28.0,11.7 52.0,22.0 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="18.1" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="11.7" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Flipkart</td>
+      <td>Redensyl &amp; Anagain HAIRFALL CONTROL SHAMPOO (GTM) <a href="https://www.flipkart.com/abc/product-reviews/itmcf?pid=SMPGXNF4CSPY3SF7" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.10</td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">4817</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+73 (+1.5%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,20.6 52.0,9.6 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="20.6" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="9.6" r="2.2" fill="#c0392b"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Flipkart</td>
+      <td>Spanish Rosemary Water With Biotin <a href="https://www.flipkart.com/abc/product-reviews/itmcf?pid=HTTH5FYGW8TSK9TY" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.20</td>
+      <td>4.20</td>
+      <td><span style="color:#c0392b;font-weight:700;">6509</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+69 (+1.1%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,21.7 52.0,11.2 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="21.7" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="11.2" r="2.2" fill="#c0392b"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Flipkart</td>
+      <td>2% Salicylic Acid Face Serum <a href="https://www.flipkart.com/abc/product-reviews/itmcf?pid=FRNHFCHRHAVPB5AZ" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.00</td>
+      <td>4.00</td>
+      <td><span style="color:#c0392b;font-weight:700;">1540</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+18 (+1.2%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,19.6 52.0,10.1 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="19.6" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="10.1" r="2.2" fill="#c0392b"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Korean Rice Water Hydra Glow Moisturizer <a href="https://www.amazon.in/dp/B0F6NTH43P" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.10</td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">1001</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+55 (+5.8%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,18.3 52.0,15.9 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="18.3" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="15.9" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Flipkart</td>
+      <td>Vitamin C GEL FACE WASH <a href="https://www.flipkart.com/abc/product-reviews/itmcf?pid=FCWGHUZ9VWEPBZNH" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.20</td>
+      <td>4.20</td>
+      <td><span style="color:#c0392b;font-weight:700;">22502</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+510 (+2.3%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,21.9 52.0,4.8 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="21.9" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="4.8" r="2.2" fill="#c0392b"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Flipkart</td>
+      <td>Advanced Patuá &amp; Keratin Smoothing Shampoo and Conditioner <a href="https://www.flipkart.com/abc/product-reviews/itmcf?pid=SMPH47FHNGFA7Y27" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.30</td>
+      <td>4.30</td>
+      <td><span style="color:#c0392b;font-weight:700;">2051</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+31 (+1.5%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,19.8 52.0,9.7 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="19.8" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="9.7" r="2.2" fill="#c0392b"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Flipkart</td>
+      <td>10% Vitamin C Face Serum For Daily Brightness <a href="https://www.flipkart.com/abc/product-reviews/itmcf?pid=FRNHFCJMEHZHHRQJ" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.10</td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">97489</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+483 (+0.5%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,20.4 52.0,9.5 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="20.4" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="9.5" r="2.2" fill="#c0392b"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr style="background:#fdecea;">
+      <td>Amazon</td>
+      <td>Korean Rice Water &amp; Collagen Advanced Damage Repair Shampoo <a href="https://www.amazon.in/dp/B0F6D6X1QM" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a> <span style="background:#c0392b;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;white-space:nowrap;">HIGH SEVERITY (3 WKS, +56)</span></td>
+      <td>4.10</td>
+      <td>4.10</td>
+      <td><span style="color:#c0392b;font-weight:700;">591</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+12 (+2.1%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,11.4 52.0,7.9 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="11.4" r="2.2" fill="#c0392b"/><circle cx="52.0" cy="7.9" r="2.2" fill="#c0392b"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Flipkart</td>
+      <td>Spanish Rosemary &amp; Biotin Hair Growth Oil <a href="https://www.flipkart.com/abc/product-reviews/itmcf?pid=HOLGSQN4MZ9ZH62U" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.20</td>
+      <td>4.20</td>
+      <td><span style="color:#c0392b;font-weight:700;">3251</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+50 (+1.6%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,21.7 52.0,11.1 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="21.7" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="11.1" r="2.2" fill="#c0392b"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+    <tr>
+      <td>Amazon</td>
+      <td>Alpha Arbutin &amp; Vitamin C BRIGHTENING SERUM <a href="https://www.amazon.in/dp/B096XYRM5X" target="_blank" style="text-decoration:none;" title="View product listing">🔗</a></td>
+      <td>4.00</td>
+      <td>4.00</td>
+      <td><span style="color:#c0392b;font-weight:700;">862</span></td>
+      <td><span style="color:#c0392b;font-weight:700;">+34 (+4.1%)</span></td>
+      <td><svg width="80" height="26" viewBox="0 0 80 26" style="vertical-align:middle;"><polyline points="4.0,22.0 28.0,20.6 52.0,19.7 76.0,4.0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/><circle cx="4.0" cy="22.0" r="2.2" fill="#6b7280"/><circle cx="28.0" cy="20.6" r="2.2" fill="#6b7280"/><circle cx="52.0" cy="19.7" r="2.2" fill="#6b7280"/><circle cx="76.0" cy="4.0" r="2.2" fill="#c0392b"/></svg></td>
+    </tr>
+  </tbody>
+</table>
+
+        <p class="legend">
+            <span class="swatch-up">Red</span> = worse than last week (rating dropped, or 1-3 star count rose),
+            or rating is below 4.0 &nbsp;|&nbsp;
+            <span class="swatch-down">Green</span> = better than last week (rating rose, or 1-3 star count dropped).<br>
+            <b style="background:#0f3460;color:#fff;font-size:10px;padding:2px 6px;border-radius:3px;">OPTION 2 selection rule</b>
+            = a product qualifies for Rule 3 only if its real weekly rise &ge; its own platform+size severity
+            bar &mdash; now 4 size tiers per platform (was 3): Amazon +8 small / +8 medium / +9 large / +34
+            extra-large; Flipkart +11 small / +22 medium / +42 large / +351 extra-large &mdash;
+            no percentage involved. Rows in this group are sorted by rise &divide; bar (how many times over its
+            bar), biggest ratio first.<br>
+            <b style="background:#c0392b;color:#fff;font-size:10px;padding:2px 6px;border-radius:3px;">HIGH SEVERITY (N WKS, +X)</b>
+            = a SUSTAINED problem: the weekly rise crossed this product's size-adjusted bar for N weeks in a
+            row, back to back — unchanged from Option 1, same bars, same streak rule.<br>
+            <b>Trend</b> = a line graph of the 1-3 star count over the last 5 weeks (left = oldest,
+            right = this week), scaled to that product's own range. Each week is a dot; a dot is
+            <span style="color:#c0392b;font-weight:700;">red</span> if THAT week's jump broke the severity bar,
+            gray otherwise. "—" means not enough history yet.<br>
+            <b>Key Points</b> (above) names the HIGH SEVERITY products up front, with the gist in one line, so
+            you know what matters before reading the table at all.<br>
+            <b>Flagged by Category</b> (above) rolls up this week's flagged products by category, so a whole
+            category trending bad (not just one product) stands out.
+        </p>
+
+        <br>
+        <p>Regards,<br>BI Team</p>
+    </div>
+  </div>
+</div>
+
+</body></html>
